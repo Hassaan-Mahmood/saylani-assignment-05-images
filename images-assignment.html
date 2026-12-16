@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Saylani Assignment 05: Images — an HTML image gallery with captions, a linked image, an intentional broken-image demo, and images in a list.">
+  <title>Assignment 05: Images | Hassaan Mahmood</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <p class="eyebrow">Saylani IT Training &middot; Modern Web Application Development</p>
+        <h1>Assignment 05: Images</h1>
+        <p class="subtitle">A simple image gallery built with HTML <code>&lt;img&gt;</code> tags — every image has a <code>src</code>, <code>alt</code>, <code>width</code>, and <code>height</code>.</p>
+      </div>
+      <button id="themeToggle" class="btn btn-ghost" type="button" aria-pressed="false">🌙 Dark mode</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading">Image Gallery</h2>
+      <p class="section-intro">Five external images, each with a caption. Click any image to view it larger in the lightbox — the first image is also a link that opens the full-size photo in a new tab.</p>
+
+      <div class="gallery">
+        <figure class="card">
+          <a href="https://picsum.photos/seed/saylani-mountain/1200/780" target="_blank" rel="noopener noreferrer" title="Open full-size image in a new tab">
+            <img src="https://picsum.photos/seed/saylani-mountain/800/520" alt="Mountain landscape photograph (clickable image that opens the full-size version)" width="800" height="520" loading="lazy">
+          </a>
+          <figcaption><strong>1. Mountain View</strong> — this image is clickable: it is wrapped in a link and opens the full-size photo in a new tab.</figcaption>
+        </figure>
+
+        <figure class="card">
+          <img class="lightbox-img" src="https://picsum.photos/seed/saylani-city/800/520" alt="City skyline photograph" width="800" height="520" loading="lazy" tabindex="0">
+          <figcaption><strong>2. City Skyline</strong> — an external image loaded from picsum.photos with descriptive alt text.</figcaption>
+        </figure>
+
+        <figure class="card">
+          <img class="lightbox-img" src="https://picsum.photos/seed/saylani-forest/800/520" alt="Forest path surrounded by tall trees" width="800" height="520" loading="lazy" tabindex="0">
+          <figcaption><strong>3. Forest Path</strong> — width and height attributes reserve space so the layout does not jump while loading.</figcaption>
+        </figure>
+
+        <figure class="card">
+          <img class="lightbox-img" src="https://picsum.photos/seed/saylani-ocean/800/520" alt="Ocean waves meeting the shore" width="800" height="520" loading="lazy" tabindex="0">
+          <figcaption><strong>4. Ocean Shore</strong> — click to open this image in the JavaScript lightbox.</figcaption>
+        </figure>
+
+        <figure class="card">
+          <img class="lightbox-img" src="https://picsum.photos/seed/saylani-desert/800/520" alt="Desert dunes under a clear sky" width="800" height="520" loading="lazy" tabindex="0">
+          <figcaption><strong>5. Desert Dunes</strong> — the fifth gallery image, completing the set of five.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="broken-heading">
+      <h2 id="broken-heading">Broken Image Demo (Intentional)</h2>
+      <p class="section-intro">The image below is <strong>intentionally broken</strong> to demonstrate how alt text works. Its <code>src</code> points to a file that does not exist, so the browser shows the alt text instead — and the layout stays intact.</p>
+      <figure class="card broken-card">
+        <img id="brokenImage" src="this-image-intentionally-does-not-exist.jpg" alt="Intentional broken image demo: this alt text is shown because the image file does not exist" width="800" height="520">
+        <figcaption><strong>Intentional broken image</strong> — if you can read the alt text above, the demo is working. Screen readers read this same text aloud.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">Small Images in a List</h2>
+      <p class="section-intro">Three small images with accompanying text, placed inside an unordered list (<code>&lt;ul&gt;</code>).</p>
+      <ul class="thumb-list">
+        <li>
+          <img src="https://picsum.photos/seed/saylani-thumb-one/160/120" alt="Small thumbnail of a scenic landscape" width="160" height="120" loading="lazy">
+          <div>
+            <h3>Thumbnail One</h3>
+            <p>A small 160&times;120 image sitting next to its description inside a list item.</p>
+          </div>
+        </li>
+        <li>
+          <img src="https://picsum.photos/seed/saylani-thumb-two/160/120" alt="Small thumbnail of an architectural scene" width="160" height="120" loading="lazy">
+          <div>
+            <h3>Thumbnail Two</h3>
+            <p>List items can hold images and text together, which is useful for product lists and menus.</p>
+          </div>
+        </li>
+        <li>
+          <img src="https://picsum.photos/seed/saylani-thumb-three/160/120" alt="Small thumbnail of a nature scene" width="160" height="120" loading="lazy">
+          <div>
+            <h3>Thumbnail Three</h3>
+            <p>Even small images keep their <code>alt</code>, <code>width</code>, and <code>height</code> attributes.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span id="year"></span> Hassaan Mahmood &middot; Saylani Assignment 05: Images</p>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close image viewer">&times;</button>
+    <figure>
+      <img id="lightboxImage" src="https://picsum.photos/seed/saylani-city/1200/780" alt="Enlarged gallery image shown in the lightbox viewer" width="1200" height="780">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
