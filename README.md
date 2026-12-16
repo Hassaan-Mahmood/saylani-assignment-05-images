@@ -1,49 +1,15 @@
-# Assignment 05: Images
+# Image Gallery
 
-A simple, responsive image-gallery page built for the Saylani IT Training LMS (Modern Web Application Development). It demonstrates the HTML `<img>` tag: external images with captions, a clickable linked image, an intentional broken image showing alt text, and small images with text inside an unordered list. A JavaScript lightbox and a dark/light theme toggle are included as interactive extras.
+A small image gallery page I made with HTML, CSS, and JavaScript.
 
-## Features
+It has five images with captions, one image that opens the full-size photo when clicked, a broken image example to show how alt text works, and three small images with text in a list. Clicking a gallery image opens it in a lightbox, and there is a dark/light mode button.
 
-- Five external gallery images (stable `picsum.photos` seed URLs), each with a caption
-- Every `<img>` has `src`, `alt`, `width`, and `height` attributes
-- First gallery image is wrapped in a link and opens the full-size photo in a new tab
-- One intentionally broken image, clearly labelled, demonstrating alt text without breaking the layout
-- Three small images with accompanying text inside a `<ul>`
-- Click-to-enlarge lightbox (keyboard accessible: Enter/Space to open, Esc to close)
-- Dark/light theme toggle, remembered with `localStorage`
-- Fully responsive layout (CSS grid + media queries), lazy-loaded images
+## Run it
 
-## Tech Stack
+Open `images-assignment.html` in your browser. That's it — no setup needed.
 
-- HTML5
-- CSS3 (`style.css`)
-- Vanilla JavaScript (`script.js`)
-- No build step — static site, ready for Vercel
+## Built with
 
-## How to Run
+HTML, CSS, JavaScript
 
-Open `images-assignment.html` directly in a browser, or serve the folder:
-
-```bash
-npx serve .
-# or
-python3 -m http.server 8000
-```
-
-On Vercel, `vercel.json` rewrites `/` to `/images-assignment.html`, so the site root serves the assignment page.
-
-## Assignment Requirements Checklist
-
-- [x] Simple image-gallery page in a single HTML file named `images-assignment.html`
-- [x] Five external images with captions
-- [x] Every image has `src`, `alt`, `width`, and `height`
-- [x] One image clickable through a link
-- [x] One intentionally broken image demonstrating alt text, clearly labelled
-- [x] Three small images with accompanying text inside a `<ul>`
-- [x] Responsive, professional UI with working interactive features (lightbox, theme toggle)
-
-## Author
-
-**Hassaan Mahmood** — Karachi, Pakistan
-SMIT (Saylani Mass IT Training), Modern Web Application Development, Batch 23
-GitHub: [Hassaan-Mahmood](https://github.com/Hassaan-Mahmood) · LinkedIn: [hassaan-mahmood007](https://www.linkedin.com/in/hassaan-mahmood007/)
+— Hassaan Mahmood, Karachi

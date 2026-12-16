@@ -8,7 +8,7 @@ function applyTheme(dark) {
   themeToggle.textContent = dark ? "☀️ Light mode" : "🌙 Dark mode";
   themeToggle.setAttribute("aria-pressed", String(dark));
   try {
-    localStorage.setItem("images-assignment-theme", dark ? "dark" : "light");
+    localStorage.setItem("image-gallery-theme", dark ? "dark" : "light");
   } catch (error) {
     /* storage unavailable (e.g. private mode) — theme still works for this visit */
   }
@@ -16,7 +16,7 @@ function applyTheme(dark) {
 
 let savedTheme = null;
 try {
-  savedTheme = localStorage.getItem("images-assignment-theme");
+  savedTheme = localStorage.getItem("image-gallery-theme");
 } catch (error) {
   savedTheme = null;
 }
